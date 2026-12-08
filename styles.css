@@ -478,3 +478,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .nb { white-space: nowrap; }
 .card { color-scheme: light; }
 .capture .stage { background: #101B2B; }
+.card__disclaimer { margin-top: 40px; padding-top: 18px; border-top: 1px solid rgba(16,27,43,.12); text-align: justify; color: #6b7280; }
+.card__disclaimer h4 { margin: 0 0 8px; font: 600 12px/1.4 var(--sans); letter-spacing: .2em; color: #4a5160; text-align: center; }
+.card__disclaimer p { margin: 0; font: 400 11.5px/1.8 var(--sans); }

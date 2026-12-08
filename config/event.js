@@ -1,15 +1,15 @@
 /*
- * 777 Tower EB-5 投资项目发布会 · 邀请函.
+ * 777 Tower EB-5 项目说明会 · 邀请函.
  * Every word, date and photo on the page comes from this file. Edit here only.
  * After editing: bump the ?v= numbers in index.html, re-run `npm run email` if the envelope changed.
  */
 window.EVENT = {
   // ---- event ----
   eventId: "eb5-presentation-2027-01-23",   // must match the row in Supabase table eb5_events
-  name: "777 Tower EB-5 投资项目发布会",
+  name: "777 Tower EB-5 项目说明会",
   titleTop: "777 TOWER · EB-5",
-  titleMain: "投资项目发布会",
-  calendarTitle: "777 Tower EB-5 投资项目发布会",
+  titleMain: "项目说明会",
+  calendarTitle: "777 Tower EB-5 项目说明会",
   date: "2027-01-23",                        // ← year is TENTATIVE; change here only (weekday is computed)
   start: "13:00",
   end: "17:00",
@@ -17,7 +17,7 @@ window.EVENT = {
   displayTime: "下午 1:00 – 5:00",
   timeNote: "美国太平洋时间",
   venue: "777 Tower 9 楼",
-  addressCn: "美国加州洛杉矶 菲格罗亚南街 777 号",
+  addressCn: "777 South Figueroa Street, Los Angeles, CA 90017",
   addressMap: "777 S Figueroa Street, Los Angeles, CA 90017",   // only used in calendar files (for maps), not shown
   organizer: "777 Tower 敬邀",
 
@@ -26,11 +26,13 @@ window.EVENT = {
   salutation: "尊敬的嘉宾：",
   salutationNamed: "尊敬的 {name}：",       // used only when the invitation link resolves to a name
   body: [
-    "诚挚邀请您莅临洛杉矶地标建筑 777 Tower，出席 EB-5 投资项目专场发布会。",
-    "本次活动将介绍 777 Tower 项目背景、整体发展规划、投资结构及 EB-5 项目相关信息，并为受邀嘉宾提供与项目团队面对面交流的机会。",
-    "期待与您相聚洛杉矶，共同探讨未来的投资机遇。"
+    "诚邀您于 2027 年 1 月 23 日（星期六） 莅临洛杉矶市中心 777 Tower，出席 777 Tower EB-5 项目发布会。",
+    "本次发布会将在项目所在地举行。项目团队将从大厦现有办公空间出发，介绍办公楼层与共享配套设施的升级计划，以及各阶段的实施安排。围绕本项目的 EB-5 部分，团队将说明拟议投资架构、资金用途及主要风险，并就嘉宾关心的问题进行现场交流。",
+    "期待与您在 777 Tower 相见。"
   ],
   closing: "恭候您的光临",
+  disclaimerTitle: "重要提示",
+  disclaimer: "本函仅用于活动邀请及一般性项目介绍，不构成出售证券的要约或购买证券的招揽。任何证券发行的具体条款及风险披露，均以发行人正式发行文件为准。投资涉及风险，包括损失部分或全部本金的可能。投资回报、本金偿还及任何移民申请结果均无保证。",
 
   // ---- envelope screen ----
   envelopeAbove: "777 Tower",
@@ -38,7 +40,7 @@ window.EVENT = {
   envelopeHint: "点击开启",
   envelopeHintTouch: "轻触开启",
   letterKicker: "敬邀",
-  letterTitle: "EB-5 投资项目发布会",
+  letterTitle: "EB-5 项目说明会",
   skip: "跳过动画",
 
   // ---- RSVP ----

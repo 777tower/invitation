@@ -387,6 +387,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .choice__opt + .choice__opt { margin-top: 10px; }
 .choice__opt:has(input:checked) { border-color: var(--gold-deep); background: #fbf4e4; }
 .choice__opt input { accent-color: var(--navy); width: 18px; height: 18px; margin: 0; flex: none; }
+.roles__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.roles .choice__opt { min-height: 46px; padding: 10px 12px; gap: 8px; font-size: 15px; }
+.roles .choice__opt input { width: 16px; height: 16px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 .rsvp__submit {

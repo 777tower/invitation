@@ -269,6 +269,13 @@
 
   /* ---------- RSVP ---------- */
   var form = $(".rsvp__form"), done = $(".rsvp__done"), statusEl = $(".rsvp__status"), submitBtn = $(".rsvp__submit");
+  // 参会身份: one tap, only asked when attending
+  var rolesBox = $(".roles");
+  $(".roles__grid").innerHTML = E.rsvp.roles.map(function (r) {
+    return '<label class="choice__opt"><input type="radio" name="role" value="' + r + '"><span>' + r + "</span></label>";
+  }).join("");
+  function syncRoles() { rolesBox.hidden = form.elements.status.value !== "attending"; }
+  form.addEventListener("change", function (e) { if (e.target.name === "status") syncRoles(); });
   var TOKEN_KEY = "777inv:" + E.eventId;
   var TOKEN_RE = /^[a-f0-9]{32}$/;
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -302,6 +309,7 @@
     invalid_email: ["email", "请填写有效的电子邮箱"],
     invalid_phone: ["phone", "电话号码格式不正确"],
     invalid_status: ["status", "请选择出席意向"],
+    invalid_role: ["role", "请选择参会身份"],
     email_exists: [null, "该邮箱已有登记记录。如需修改，请使用邀请邮件中的专属链接，或直接联系 777 Tower。"],
     invalid_token: [null, "邀请链接无效或已过期，请联系 777 Tower。"],
     rsvp_closed: [null, "本次活动的回复通道已关闭，如需协助请联系 777 Tower。"],
@@ -310,21 +318,24 @@
 
   function fieldErr(name, text) {
     var input = form.elements[name];
-    var box = name === "status" ? $(".choice") : input.closest(".field");
+    var group = name === "status" || name === "role";
+    var box = name === "status" ? $(".choice") : name === "role" ? rolesBox : input.closest(".field");
     $(".field__err", box).textContent = text || "";
-    var target = name === "status" ? form.elements.status[0] : input;
+    var target = group ? input[0] : input;
     if (text) target.setAttribute("aria-invalid", "true"); else target.removeAttribute("aria-invalid");
   }
   function validate() {
     var ok = true, first = null;
-    var v = { name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), phone: form.elements.phone.value.trim(), status: form.elements.status.value };
+    var v = { name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), phone: form.elements.phone.value.trim(), status: form.elements.status.value, role: form.elements.role.value };
+    if (v.status !== "attending") v.role = "";
     function bad(k, msg) { fieldErr(k, msg); ok = false; first = first || k; }
-    ["name", "email", "phone", "status"].forEach(function (k) { fieldErr(k, ""); });
+    ["name", "email", "phone", "status", "role"].forEach(function (k) { fieldErr(k, ""); });
     if (!v.name) bad("name", MSG.invalid_name[1]);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) bad("email", MSG.invalid_email[1]);
     if (v.phone && !/^[0-9+()\-.\s]{5,40}$/.test(v.phone)) bad("phone", MSG.invalid_phone[1]);
     if (!v.status) bad("status", MSG.invalid_status[1]);
-    if (first) (first === "status" ? form.elements.status[0] : form.elements[first]).focus();
+    else if (v.status === "attending" && !v.role) bad("role", MSG.invalid_role[1]);
+    if (first) (first === "status" || first === "role" ? form.elements[first][0] : form.elements[first]).focus();
     return ok ? v : null;
   }
 
@@ -339,7 +350,7 @@
     busy = true;
     submitBtn.disabled = true;
     submitBtn.setAttribute("aria-busy", "true");
-    rpc("eb5_rsvp", { p_event: E.eventId, p_token: token, p_name: v.name, p_email: v.email, p_phone: v.phone || null, p_status: v.status })
+    rpc("eb5_rsvp", { p_event: E.eventId, p_token: token, p_name: v.name, p_email: v.email, p_phone: v.phone || null, p_status: v.status, p_role: v.role || null })
       .then(function (res) {
         // success only once the database has confirmed the row
         if (!res || !TOKEN_RE.test(res.token || "")) throw new Error("unexpected_response");
@@ -349,7 +360,7 @@
       })
       .catch(function (err) {
         var m = MSG[err.message];
-        if (m && m[0]) { fieldErr(m[0], m[1]); form.elements[m[0]].focus && form.elements[m[0]].focus(); }
+        if (m && m[0]) { fieldErr(m[0], m[1]); var el = form.elements[m[0]]; (el.focus ? el : el[0]).focus(); }
         else statusEl.textContent = m ? m[1] : "提交失败，请检查网络后重试。您填写的内容已保留。";
       })
       .finally(function () {
@@ -397,6 +408,8 @@
       if (inv.phone) form.elements.phone.value = inv.phone;
       if (inv.status === "attending" || inv.status === "declined") {
         form.elements.status.value = inv.status;
+        if (inv.role) form.elements.role.value = inv.role;
+        syncRoles();
         showDone(inv.status);
       }
     }).catch(function () { /* the generic invitation still works */ });

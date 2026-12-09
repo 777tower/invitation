@@ -55,7 +55,7 @@ window.EVENT = {
     attend: "欣然出席",
     decline: "遗憾无法出席",
     role: "参会身份",
-    // CRM: 律师 / 移民顾问或中介 / 媒体 不进客户主表（见 777-crm syncRsvp NOT_LEADS）
+    // CRM: 都进客户主表并备注身份；律师 / 移民顾问或中介 / 媒体 记为社群池，不算潜客（777-crm syncRsvp NOT_LEADS）
     roles: ["有意了解投资", "陪同家人或朋友", "律师", "移民顾问或中介", "媒体", "其他"],
     button: "确认回复",
     attendingTitle: "感谢您的确认",
